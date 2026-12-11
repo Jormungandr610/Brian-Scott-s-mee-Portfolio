@@ -1,17 +1,31 @@
 
 
-export default function Project4({viewingProject4, setView4}, {activePopup4, setPopup4}){
+export default function Project4({setView4, Popups}){
     return(
         <div 
         className="project-page">
 
-            <button
-            className="exitproject"
-            onClick={() =>
-                setView4(false)
-                }>
-                    X
-            </button>
+            <div
+            className="exitingbuttons">
+
+                <button
+                className="minimizeproject"
+                onClick={() =>
+                    setView4(false)
+                    }>
+                        -
+                </button>
+
+                <button
+                className="exitproject"
+                onClick={() => {
+                    setView4(false)
+                    Popups.removePopUp('project4')
+                    }}>
+                        X
+                </button>
+
+            </div>
 
             <div 
             className="contentbox">

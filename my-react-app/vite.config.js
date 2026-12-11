@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: '/https://jormungandr610.github.io/Brian-Scott-s-mee-Portfolio/'
-})
+  base: command === 'build' ? '/Brian-Scott-s-mee-Portfolio/' : '/',
+}))

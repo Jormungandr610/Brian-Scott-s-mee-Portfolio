@@ -6,6 +6,8 @@ import Project2 from './Projects/Project2'
 import Project3 from './Projects/Project3'
 import Project4 from './Projects/Project4'
 
+
+
 // import Icon1 from '.Images'
 // import Icon2 from '.Images'
 // import Icon3 from '.Images'
@@ -26,10 +28,11 @@ export default function Desktop({onComputer, setOnComputer}){
     const [viewingProject3, setView3] = useState(false)
     const [viewingProject4, setView4] = useState(false)
 
-    const [activePopup1, setPopup1] = useState(false)
-    const [activePopup2, setPopup2] = useState(false)
-    const [activePopup3, setPopup3] = useState(false)
-    const [activePopup4, setPopup4] = useState(false)
+
+    // const [statep1, setStatep1] = useState('block');
+    // const [statep2, setStatep2] = useState('block');
+    // const [statep3, setStatep3] = useState('block');
+    // const [statep4, setStatep4] = useState('block');
 
 
     const [position1, setPosition1] = useState({ x: 100, y: 100 });
@@ -38,6 +41,25 @@ export default function Desktop({onComputer, setOnComputer}){
     const [position4, setPosition4] = useState({ x: 250, y: 100 });
 
     const [dragging, setDragging] = useState(false);
+
+    function restoreProject(popup) {
+        switch (popup) {
+            case 'project1':
+                setView1(true);
+                break;
+            case 'project2':
+                setView2(true);
+                break;
+            case 'project3':
+                setView3(true);
+                break;
+            case 'project4':
+                setView4(true);
+                break;
+            default:
+                break;
+        }
+    }
 
 
     //exiting the desktop
@@ -85,9 +107,9 @@ export default function Desktop({onComputer, setOnComputer}){
                             src="" 
                             alt="Project1" 
                             onDoubleClick={() => {
-                                {setView1(true)}
-                                {setPopup1(true)}
-                                {Popups.addPopUp('project1')}
+                                setView1(true)
+                               
+                                Popups.addPopUp('project1')
                             }}
                             draggable={false}
                             onPointerDown={(event) => {
@@ -120,9 +142,8 @@ export default function Desktop({onComputer, setOnComputer}){
                             src="" 
                             alt="Project2" 
                             onDoubleClick={() => {
-                                {setView2(true)}
-                                {setPopup2(true)}
-                                {Popups.addPopUp('project2')}
+                                setView2(true)
+                                Popups.addPopUp('project2')
                             }}
                             draggable={false}
                             onPointerDown={(event) => {
@@ -155,9 +176,9 @@ export default function Desktop({onComputer, setOnComputer}){
                             src="" 
                             alt="Project3" 
                             onDoubleClick={() => {
-                                {setView3(true)}
-                                {setPopup3(true)}
-                                {Popups.addPopUp('project3')}
+                                setView3(true)
+                               
+                                Popups.addPopUp('project3')
                             }}
                             draggable={false}
                             onPointerDown={(event) => {
@@ -189,9 +210,9 @@ export default function Desktop({onComputer, setOnComputer}){
                             src="" 
                             alt="Project4" 
                             onDoubleClick={() => {
-                                {setView4(true)}
-                                {setPopup4(true)}
-                                {Popups.addPopUp('project4')}
+                                setView4(true)
+                               
+                                Popups.addPopUp('project4')
                             }}
                             draggable={false}
                             onPointerDown={(event) => {
@@ -222,9 +243,10 @@ export default function Desktop({onComputer, setOnComputer}){
                             <Project1 
                             viewingProject1={viewingProject1} 
                             setView1={setView1} 
+                           
+                           
 
-                            activePopup1={activePopup1} 
-                            setPopup1={setPopup1}
+                            Popups={Popups}
                             />
 
                         )}
@@ -233,9 +255,10 @@ export default function Desktop({onComputer, setOnComputer}){
                             <Project2 
                             viewingProject2={viewingProject2}
                             setView2={setView2}
-                            
-                            activePopup2={activePopup2}
-                            setPopup2={setPopup2}
+                           
+                          
+
+                            Popups={Popups}
                             />
                         )}
 
@@ -244,8 +267,9 @@ export default function Desktop({onComputer, setOnComputer}){
                             viewingProject3={viewingProject3} 
                             setView3={setView3} 
 
-                            activePopup3={activePopup3} 
-                            setPopup3={setPopup3}
+                            
+
+                            Popups={Popups}
                             />
                         )}
 
@@ -254,8 +278,8 @@ export default function Desktop({onComputer, setOnComputer}){
                             viewingProject4={viewingProject4} 
                             setView4={setView4} 
 
-                            activePopup4={activePopup4} 
-                            setPopup4={setPopup4}
+
+                            Popups={Popups}
                             />
                         )}
 
@@ -267,9 +291,13 @@ export default function Desktop({onComputer, setOnComputer}){
                            <div>
 
                             {Popups.taskbar_popups.map((popup, index) => (
-                                <div key={index}>
+                                <button
+                                key={index}
+                                type="button"
+                                aria-label={`Restore ${popup}`}
+                                onClick={() => restoreProject(popup)}>
                                     {popup}
-                                </div>
+                                </button>
                             ))}
 
                            </div>

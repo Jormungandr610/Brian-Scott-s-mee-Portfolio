@@ -1,17 +1,31 @@
 
 
-export default function Project2({viewingProject2, setView2}, {activePopup2, setPopup2}){
+export default function Project2({setView2, Popups}){
     return(
         <div 
         className="project-page">
 
-            <button
-            className="exitproject"
-            onClick={() =>
-                setView2(false)
-                }>
-                    X
-            </button>
+            <div
+            className="exitingbuttons">
+
+                <button
+                className="minimizeproject"
+                onClick={() =>
+                    setView2(false)
+                    }>
+                        -
+                </button>
+
+                <button
+                className="exitproject"
+                onClick={() => {
+                    setView2(false)
+                    Popups.removePopUp('project2')
+                    }}>
+                        X
+                </button>
+
+            </div>
 
             <div 
             className="contentbox">

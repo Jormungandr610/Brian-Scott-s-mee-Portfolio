@@ -1,6 +1,8 @@
 
-
-export default function Project1({viewingProject1, setView1}, {activePopup1, setPopup1}){
+export default function Project1({setView1, Popups}){
+    
+   
+    
     return(
       
         <div 
@@ -13,24 +15,16 @@ export default function Project1({viewingProject1, setView1}, {activePopup1, set
                 className="minimizeproject"
                 onClick={() =>
                     setView1(false)
-                    
                     }>
                         -
                 </button>
 
                 <button
-                className="strinkproject"
-                onClick={() =>
-                    setView1(false)
-                    }>
-                        []
-                </button>
-
-                <button
                 className="exitproject"
-                onClick={() =>
+                onClick={() => {
                     setView1(false)
-                    }>
+                    Popups.removePopUp('project1')
+                    }}>
                         X
                 </button>
 

@@ -1,7 +1,6 @@
 
 export default function Monitor({onComputer, setOnComputer}){
 
-    console.log({onComputer})
     return (
         <>
 
