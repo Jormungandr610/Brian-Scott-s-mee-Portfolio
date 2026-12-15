@@ -6,11 +6,16 @@
 
 
 {
-    "responses": {
+    "Intro": {
 
-        "greeting": [
-            
+        "Base": [
+            "Hello, I am Clanker, a robot who is always ready to assist you. How can I help you today?"
+        ],
 
+        "Responses": [
+            "Hey",
+            "Hello",
+            "Hi"
         ]
 
 

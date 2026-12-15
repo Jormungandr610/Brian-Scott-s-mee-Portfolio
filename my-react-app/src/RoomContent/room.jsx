@@ -7,12 +7,19 @@ import Walk_to_computer from '../../public/Animations/WalkToComputer'
 import Monitor from './Computer/Monitor';
 import Desktop from './Computer/Desktop';
 
+import Pages from './Diary/Pages';
+
+import Knowledge from './Skill&Knowledge/Knowledge';
+import Skills from './Skill&Knowledge/Skill';
+
 export default function Room({ onReady }) {
 
     const [onComputer, setOnComputer] = useState(false)
     
     const computerState = useRef(onComputer)
     const [firstWalk, setWalk] = useState(false)
+
+    const [onDiary, setOnDiary] = useState(false)
     
 
     // Tells when the page is loaded and passes such infomation to the loading page
@@ -46,6 +53,12 @@ export default function Room({ onReady }) {
             </>
 
             <Desktop onComputer={onComputer} setOnComputer={setOnComputer}/>
+
+
+            <Pages onDiary={onDiary} setOnDiary={setOnDiary}/>
+
+            <Knowledge />
+            <Skills />
             
         </main>
     );
