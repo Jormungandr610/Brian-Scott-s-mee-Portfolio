@@ -1,13 +1,13 @@
 
 
-
-
-
-import useState from "react";
+import { useState } from 'react'
+import SpeechColumn from './SpeechColumn'
+import useDialogue from './useDialogue'
 
 
 export default function Me() {
     const [isTalking, setIsTalking] = useState(false);
+    const dialogue = useDialogue()
 
     return (
 
@@ -20,16 +20,19 @@ export default function Me() {
             />
 
             <button
+            type="button"
             onClick={() => setIsTalking(!isTalking)}
             >
-                
-                {isTalking && (
-                    
-                    
-                    
-                )}
-                
+                {isTalking ? 'Hide dialogue' : 'Talk'}
             </button>
+
+            {isTalking && (
+                <SpeechColumn
+                    text={dialogue.text}
+                    options={dialogue.options}
+                    onOptionSelect={dialogue.selectResponse}
+                />
+            )}
             
         </div>
 

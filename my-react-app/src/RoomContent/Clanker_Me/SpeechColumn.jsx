@@ -2,7 +2,7 @@
 
 
 
-export default function SpeechColumn({ text }) {
+export default function SpeechColumn({ text, options = [], onOptionSelect }) {
     return (
         <div 
         className="speech-column">
@@ -18,19 +18,15 @@ export default function SpeechColumn({ text }) {
 
             <div
             className="questions">
-                
-                <button>
-
-                </button>
-
-                <button>
-
-                </button>
-
-                <button>
-
-                </button>
-
+                {options.map((option) => (
+                    <button
+                        key={option}
+                        type="button"
+                        onClick={() => onOptionSelect(option)}
+                    >
+                        {option}
+                    </button>
+                ))}
             </div>
 
         </div>

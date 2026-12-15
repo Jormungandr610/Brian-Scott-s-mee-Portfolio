@@ -12,6 +12,8 @@ import Pages from './Diary/Pages';
 import Knowledge from './Skill&Knowledge/Knowledge';
 import Skills from './Skill&Knowledge/Skill';
 
+import Clanker from './Clanker_Me/Me';
+
 export default function Room({ onReady }) {
 
     const [onComputer, setOnComputer] = useState(false)
@@ -59,7 +61,9 @@ export default function Room({ onReady }) {
 
             <Knowledge />
             <Skills />
-            
+
+            <Clanker />
+
         </main>
     );
 }

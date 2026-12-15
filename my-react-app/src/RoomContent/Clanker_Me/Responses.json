@@ -9,14 +9,27 @@
     "Intro": {
 
         "Base": [
-            "Hello, I am Clanker, a robot who is always ready to assist you. How can I help you today?"
+            "Hello, I am a Clanker, a robot who is always ready to assist you. How can I help you today?"
         ],
 
         "Responses": [
             "Hey",
             "Hello",
             "Hi"
+        ],
+
+        "Hey": [
+            "Hey there! How can I assist you today?"
+        ],
+
+        "Hello": [
+            "Hello! How can I assist you today?"
+        ],
+
+        "Hi": [
+            "Hi there! How can I assist you today?"
         ]
+
 
 
     }  
