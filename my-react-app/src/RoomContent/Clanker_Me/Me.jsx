@@ -5,6 +5,8 @@ import { useState } from 'react'
 import SpeechColumn from './SpeechColumn'
 import useDialogue from './useDialogue'
 
+import NamedImages from '../Skill&Knowledge/Images/AllImagesinname';
+
 export default function Me({ onShowSummary }) {
     const [isTalking, setIsTalking] = useState(false);
     const dialogue = useDialogue({ onShowSummary })
@@ -15,7 +17,7 @@ export default function Me({ onShowSummary }) {
         className="me">
 
             <img
-            src="path/to/me-image.jpg"
+            src={NamedImages.Me}
             alt="Me"
             />
 

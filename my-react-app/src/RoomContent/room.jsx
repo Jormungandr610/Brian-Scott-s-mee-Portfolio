@@ -11,6 +11,7 @@ import Pages from './Diary/Pages';
 
 import Knowledge from './Skill&Knowledge/Knowledge';
 import Skills from './Skill&Knowledge/Skill';
+import Experience from './Skill&Knowledge/Experience'
 
 import Clanker from './Clanker_Me/Me';
 
@@ -64,6 +65,7 @@ export default function Room({ onReady }) {
 
             <Knowledge />
             <Skills />
+            <Experience />
 
             <Clanker onShowSummary={() => setSummaryVisible(true)} />
 

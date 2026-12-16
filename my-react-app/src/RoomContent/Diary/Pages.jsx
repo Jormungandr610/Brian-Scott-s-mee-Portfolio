@@ -6,6 +6,8 @@ import book from './PageImgs/bowl2.jpg'
 import right from './PageImgs/Vase4.jpg'
 import left from './PageImgs/Cup3.jpg'
 
+import NamedImages from '../Skill&Knowledge/Images/AllImagesinname'
+
 
 
 export default function Pages({ onDiary, setOnDiary }) {
@@ -31,7 +33,7 @@ export default function Pages({ onDiary, setOnDiary }) {
     return (
         <>
             <img
-            src={book}
+            src={NamedImages.Diary}
             alt="Diary"
             onClick={() => setOnDiary(!onDiary)}
             />
@@ -40,7 +42,7 @@ export default function Pages({ onDiary, setOnDiary }) {
                 <div className="diary-pages">
 
                     <img
-                    src={book}
+                    src={NamedImages.Opened}
                     alt="opened-diary"
                     />
 

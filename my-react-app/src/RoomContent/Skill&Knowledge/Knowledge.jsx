@@ -3,6 +3,9 @@ import { useState } from 'react';
 
 import HoverImage from './HoveringMulti-IMG';
 
+import NamedImages from './Images/AllImagesinname';
+
+
 export default function Knowledge() {
 
     const [hoveredImage, setHoveredImage] = useState(null);
@@ -14,7 +17,7 @@ export default function Knowledge() {
 
             <HoverImage
                 id='knowledge1'
-                src="path/to/knowledge-image.jpg"
+                src={NamedImages.Basecamp}
                 text="This is the knowledge text for the first image."
                 hoveredImage={hoveredImage}
                 setHoveredImage={setHoveredImage}
@@ -22,32 +25,8 @@ export default function Knowledge() {
 
             <HoverImage
                 id='knowledge2'
-                src="path/to/knowledge-image.jpg"
+                src={NamedImages.Graduation}
                 text="This is the knowledge text for the second image."
-                hoveredImage={hoveredImage}
-                setHoveredImage={setHoveredImage}
-            />
-
-            <HoverImage
-                id='knowledge3'
-                src="path/to/knowledge-image.jpg"
-                text="This is the knowledge text for the third image."
-                hoveredImage={hoveredImage}
-                setHoveredImage={setHoveredImage}
-            />
-
-            <HoverImage
-                id='knowledge4'
-                src="path/to/knowledge-image.jpg"
-                text="This is the knowledge text for the fourth image."
-                hoveredImage={hoveredImage}
-                setHoveredImage={setHoveredImage}
-            />
-
-            <HoverImage
-                id='knowledge5'
-                src="path/to/knowledge-image.jpg"
-                text="This is the knowledge text for the fifth image."
                 hoveredImage={hoveredImage}
                 setHoveredImage={setHoveredImage}
             />
