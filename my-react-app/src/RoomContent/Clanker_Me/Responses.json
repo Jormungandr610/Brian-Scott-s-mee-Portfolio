@@ -13,9 +13,14 @@
         ],
 
         "Responses": [
-            "Hey",
-            "Hello",
-            "Hi"
+            "Give me a summary of your portfolio, please.",
+            "Tell me about yourself.",
+            "What are your skills?",
+            "What experience may you have?",
+            "What projects have you worked on?",
+            "What is your education background?",
+            "What are your hobbies?",
+            "How can I contact you?"
         ],
 
         "Hey": [
@@ -32,10 +37,10 @@
 
 
 
+
+
     }  
 }
-
-
 
 
 

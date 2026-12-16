@@ -1,6 +1,6 @@
 
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import book from './PageImgs/bowl2.jpg'
 import right from './PageImgs/Vase4.jpg'
@@ -13,6 +13,21 @@ export default function Pages({ onDiary, setOnDiary }) {
     const [currentSection, setCurrentSection] = useState('1')
     const [hide, setHide] = useState('hidden')
 
+    useEffect(() => {
+        if (!onDiary) {
+            return
+        }
+
+        function closeDiaryOnKeyPress(event) {
+            if (event.key === 'b' || event.key === 'B') {
+                setOnDiary(false)
+            }
+        }
+
+        window.addEventListener('keydown', closeDiaryOnKeyPress)
+        return () => window.removeEventListener('keydown', closeDiaryOnKeyPress)
+    }, [onDiary, setOnDiary])
+
     return (
         <>
             <img
@@ -23,6 +38,11 @@ export default function Pages({ onDiary, setOnDiary }) {
 
             {onDiary && (
                 <div className="diary-pages">
+
+                    <img
+                    src={book}
+                    alt="opened-diary"
+                    />
 
                     {/* Section 1 */}
                     {currentSection === '1' && (

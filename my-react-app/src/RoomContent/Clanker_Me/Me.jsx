@@ -1,13 +1,13 @@
 
 
 import { useState } from 'react'
+
 import SpeechColumn from './SpeechColumn'
 import useDialogue from './useDialogue'
 
-
-export default function Me() {
+export default function Me({ onShowSummary }) {
     const [isTalking, setIsTalking] = useState(false);
-    const dialogue = useDialogue()
+    const dialogue = useDialogue({ onShowSummary })
 
     return (
 
@@ -27,11 +27,13 @@ export default function Me() {
             </button>
 
             {isTalking && (
+
                 <SpeechColumn
-                    text={dialogue.text}
-                    options={dialogue.options}
-                    onOptionSelect={dialogue.selectResponse}
+                text={dialogue.text}
+                options={dialogue.options}
+                onOptionSelect={dialogue.selectResponse}
                 />
+
             )}
             
         </div>

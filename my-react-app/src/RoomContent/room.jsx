@@ -14,6 +14,8 @@ import Skills from './Skill&Knowledge/Skill';
 
 import Clanker from './Clanker_Me/Me';
 
+import Summary from '../TLDR/Summary'
+
 export default function Room({ onReady }) {
 
     const [onComputer, setOnComputer] = useState(false)
@@ -23,6 +25,7 @@ export default function Room({ onReady }) {
 
     const [onDiary, setOnDiary] = useState(false)
     
+    const [summaryVisible, setSummaryVisible] = useState(false)
 
     // Tells when the page is loaded and passes such infomation to the loading page
 
@@ -62,7 +65,11 @@ export default function Room({ onReady }) {
             <Knowledge />
             <Skills />
 
-            <Clanker />
+            <Clanker onShowSummary={() => setSummaryVisible(true)} />
+
+            <>
+                {summaryVisible && <Summary />}
+            </>
 
         </main>
     );
