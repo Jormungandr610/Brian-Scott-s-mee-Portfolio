@@ -7,6 +7,7 @@ import Room from '../RoomContent/room';
 // import blank from '../RoomContent/Diary'
 // import blank from '../RoomContent/Skill&Knowledge'
 // import blank from '../RoomContent/Z-RandomDecor'
+import Summary from '../TLDR/Summary';
 
 
 export default function LoadingPage() {
@@ -63,13 +64,17 @@ export default function LoadingPage() {
     }, [roomReady, fullscreen]);
 
     return (
+
         <>
-            <div style={{ display: loading ? 'none' : 'block' }}>
+
+            <Summary/>
+            
+            {/* <div style={{ display: loading ? 'none' : 'block' }}>
                 <Room onReady={() => setRoomReady(true)} />
-            </div>
+            </div> */}
 
 
-            {/* loading screen meat / display*/}
+            {/* loading screen meat / display
             {loading && (
                 <div className="loadingScreen">
                     <h1>Make sure to turn your volume up!</h1>
@@ -77,7 +82,7 @@ export default function LoadingPage() {
 
                     <img src="/images/loading.gif" alt="Loading..." />
 
-                    {/* the request for fullscreen activaction */}
+                     the request for fullscreen activaction 
                     <button 
                     className='fullscreenRequest'
                     onClick={() => {
@@ -91,7 +96,7 @@ export default function LoadingPage() {
                         {requestTxt}
                     </button>
                 </div>
-            )}
+            )} */}
         </>
     );
 }

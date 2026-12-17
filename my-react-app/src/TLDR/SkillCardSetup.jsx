@@ -18,6 +18,7 @@ export default function SkillCardSetup({ image, language }) {
             className="skills-card-languages">
 
                 <p
+                className="skill-vertical"
                 style={{
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-word'

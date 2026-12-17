@@ -7,8 +7,8 @@ export default function EducationCardSetup({title, explanation}) {
 
     return (
 
-       <div
-        className="education-card">
+      <div 
+      className='education-card'>
 
             <h4>{title}</h4>
 
