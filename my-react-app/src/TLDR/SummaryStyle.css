@@ -4,6 +4,7 @@
 .summary-card{
 
 }
+
 /* ------------------------------------------------- */
 
 /* intro section */
@@ -112,7 +113,29 @@
 
 
 
+/* the section of contact info itself */
+.summary-contact{
 
+}
 
+/* the contentsd of conact info */
+.contact-info{
+
+}
+
+/* email */
+contact-email{
+
+}
+
+/* phone */
+.contact-phone{
+
+}
+
+/* linkedin */
+.contact-linkedin{
+
+}
 
 

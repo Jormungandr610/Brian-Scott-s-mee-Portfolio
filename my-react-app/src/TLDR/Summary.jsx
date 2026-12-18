@@ -62,12 +62,15 @@ export default function Summary() {
 
                     <EducationCard 
                     title="BaseCamp Coding Bootcamp"
-                    explanation="BaseCamp is a coding bootcamp that teaches students how to become full-stack web developers. The program is designed to be completed in 12 weeks, and it covers a wide range of topics, including HTML, CSS, JavaScript, React, Node.js, and more. Students will also learn how to work with databases, APIs, and version control systems like Git."
+                    explanation="BaseCamp is a coding bootcamp that teaches students how to become full-stack web developers. The program is desiged to cover a wide range of topics, including HTML, CSS, JavaScript, React, Node.js, and more. 
+                    Students will also learn how to work with databases, APIs, and version control systems like Git.
+                    Basecamp not only teaches techinical skills, but teaches professionalsm skills that would be expected in a place of work.
+                    Where to enter students must first be accepted via multiple interviews for selection."
                     />
 
                     <EducationCard
                     title='Calhoun City High School'
-                    explanation='School'
+                    explanation='Calhoun City High School is the public high school I attended and graduated from.'
                     />
 
                 </div>
