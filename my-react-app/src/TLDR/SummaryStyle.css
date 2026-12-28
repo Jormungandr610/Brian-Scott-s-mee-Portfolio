@@ -147,7 +147,11 @@ html:has(.summary-card) { scroll-behavior: smooth; }
 .summary-card .copy-button:hover { background: var(--rose); color: var(--ink); }
 
 /* grounded door: larger, standing on the floor of the header */
+<<<<<<< HEAD
 .bedroom-door { align-self: end; position: relative; width: min(300px, 100%); height: 480px; margin-bottom: 22px;
+=======
+.bedroom-door { align-self: end; position: relative; width: min(300px, 100%); height: 480px; margin-bottom: 28px;
+>>>>>>> 07eb935d4a0b878784276a57c5a041707b666f32
   border-width: 14px; border-radius: 170px 170px 0 0; animation: none; box-shadow: 0 0 80px #E1A9B155; }
 .bedroom-door span { border-radius: 150px 150px 0 0; box-shadow: inset 0 0 0 4px #44444622; }
 .bedroom-door span::before { content: ""; position: absolute; inset: 70px 34px 34px; border: 4px solid #44444633; border-radius: 110px 110px 6px 6px; }
@@ -183,6 +187,16 @@ html:has(.summary-card) { scroll-behavior: smooth; }
 .summary-card .contact-info h4 { color: var(--ink); font-size: 1.5rem; margin: 0; }
 .summary-card .contact-info .copy-button { color: var(--ink); border-color: var(--ink); margin-top: auto; }
 
+<<<<<<< HEAD
+=======
+/* keep the door and doorstep in front of the section below */
+.summary-card .hero { z-index: 2; }
+
+/* swing into the room, with the bottom edge staying level on the floor */
+.bedroom-door { perspective-origin: 50% 100%; }
+.bedroom-door:hover span { transform: rotateY(38deg); }
+
+>>>>>>> 07eb935d4a0b878784276a57c5a041707b666f32
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding-top: 3rem; }
   .bedroom-door { width: 220px; height: 340px; }
