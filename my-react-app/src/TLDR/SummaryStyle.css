@@ -1,141 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;600&display=swap');
 
+/* page shell: override the Vite starter limits */
+html:has(.summary-card) { scroll-behavior: smooth; }
+#root:has(> .summary-card) { width: 100%; border: 0; }
 
-/* entire page background */
-.summary-card{
-
+/* entire page */
+.summary-card {
+  --taupe: #BFB0A9; --stone: #9C9592; --ink: #444446; --rose: #E1A9B1; --ivory: #FFFFF4;
+  background: var(--ivory); color: var(--ink); text-align: left;
+  font: 400 17px/1.65 Figtree, system-ui, sans-serif; min-height: 100svh;
 }
+.summary-card * { box-sizing: border-box; }
+.summary-card :is(h2, h3, h4) { font-family: Fraunces, Georgia, serif; color: inherit; margin: 0 0 .75rem; line-height: 1.15; }
+.summary-card h3 { font-size: 2rem; }
+.summary-card h4 { font-size: 1.2rem; }
+.summary-card a { color: inherit; }
+.summary-card :is(a, button):focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
 
-/* ------------------------------------------------- */
+/* hero */
+.hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: end;
+  padding: 6rem max(1.5rem, calc(50% - 660px)) 0; background: var(--ink); color: var(--ivory); }
+.intro { padding-bottom: 5rem; animation: rise .8s ease both; }
+.summary-card .intro h2 { font-size: clamp(3rem, 8vw, 5.5rem); margin-bottom: 1.25rem; }
+.intro p { max-width: 62ch; }
+.intro nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.summary-card .intro nav a { padding: .7rem 1.4rem; border: 2px solid var(--rose); border-radius: 99px; text-decoration: none; font-weight: 600; transition: .25s; }
+.summary-card .intro nav a:is(:first-child, :hover) { background: var(--rose); color: var(--ink); }
 
-/* intro section */
+/* arched door that swings open on hover */
+.bedroom-door { justify-self: center; width: 210px; height: 340px; border: 10px solid var(--taupe); border-bottom: 0;
+  border-radius: 120px 120px 0 0; background: var(--ivory); box-shadow: 0 0 70px #E1A9B166; perspective: 700px; }
+.bedroom-door span { display: block; position: relative; height: 100%; background: var(--rose);
+  border-radius: 110px 110px 0 0; transform-origin: left; transition: transform .7s ease; }
+.bedroom-door span::after { content: ""; position: absolute; right: 18px; top: 58%; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.bedroom-door:hover span { transform: rotateY(-38deg); }
 
-/* name and about me text */
-.intro{
+/* skills, experience, education */
+.summary-education-skills-experience { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 3rem;
+  padding: 5rem max(1.5rem, calc(50% - 660px)); }
+.summary-skills { grid-column: 1 / -1; }
+.skill-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 1rem; }
+.skill-card { background: var(--taupe); border-radius: 80px 80px 12px 12px; padding: 8px 8px 0; text-align: center; font-weight: 600; transition: .25s; }
+.skill-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 74px 74px 6px 6px; }
+.skill-card-languages { padding: .6rem 0; margin: 0; }
+.skill-card:hover { transform: translateY(-8px); background: var(--rose); box-shadow: 0 14px 24px #44444633; }
 
+.education-card, .experience-card { border-left: 4px solid var(--stone); padding: .25rem 0 .25rem 1.5rem; margin-bottom: 2rem; transition: border-color .25s; }
+.education-card:hover, .experience-card:hover { border-color: var(--rose); }
+.summary-card button { font: 600 .9rem Figtree, sans-serif; margin-top: .75rem; padding: .45rem 1rem; cursor: pointer;
+  background: transparent; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 99px; transition: .2s; }
+.summary-card button:hover, .summary-card button[aria-expanded="true"] { background: var(--ink); color: var(--ivory); }
+.education-explanation p { margin-top: 1rem; animation: rise .35s ease; }
+.experience-skillsgained ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; animation: rise .35s ease; }
+.experience-skillsgained li, .project-languages li { background: #E1A9B155; border-radius: 99px; padding: .1rem .8rem; font-size: .9rem; }
+
+/* projects */
+.summary-projects { background: var(--taupe); padding: 5rem max(1.5rem, calc(50% - 660px)); }
+.project-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem; }
+.project-card { background: var(--ivory); border-radius: 16px; overflow: hidden; transition: .3s; }
+.project-card:hover { transform: translateY(-8px); box-shadow: 0 22px 40px #44444644; }
+.project-card img { display: block; width: 100%; height: 230px; object-fit: cover; transition: transform .5s; }
+.project-card:hover img { transform: scale(1.06); }
+.project-body { position: relative; background: var(--ivory); padding: 1.5rem; }
+.project-languages { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.project-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-weight: 600; }
+
+/* contact */
+.summary-contact { background: var(--ink); color: var(--ivory); padding: 4rem max(1.5rem, calc(50% - 660px)); }
+.contact-info { display: flex; flex-wrap: wrap; gap: 2rem 4rem; overflow-wrap: anywhere; }
+.summary-card .contact-info h4 { color: var(--rose); margin-bottom: .25rem; }
+
+ /* larger middle section */
+.summary-education-skills-experience { font-size: 1.2rem; gap: 6rem 4rem; padding-block: 8rem; }
+.summary-education-skills-experience h3 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 2rem; }
+.summary-education-skills-experience h4 { font-size: 1.6rem; }
+.summary-card .summary-education-skills-experience button { font-size: 1.05rem; padding: .7rem 1.4rem; }
+.skill-cards { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.skill-card { font-size: 1.35rem; border-radius: 160px 160px 16px 16px; padding: 12px 12px 0; }
+.skill-card img { object-fit: contain; background: #fff; border-radius: 150px 150px 8px 8px; padding: 12%; }
+.education-card, .experience-card { border-left-width: 6px; padding-left: 2rem; margin-bottom: 3rem; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* name, with the intro text wrapping around it */
+.hero { align-items: center; grid-template-columns: 2.4fr 1fr; }
+.intro { display: flow-root; font-size: 1.3rem; }
+.summary-card .intro h2 { float: left; font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: .95; margin: 0 2rem .5rem 0; }
+.intro h2 span { display: block; }
+.intro p { max-width: none; }
+.intro nav { clear: both; }
+
+/* slow ambient motion */
+.summary-card { overflow-x: clip; }
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 5; width: 100%; height: 5px; background: var(--rose); transform-origin: left; transform: scaleX(var(--scroll, 0)); }
+.hero { position: relative; }
+.hero > :not(.bubbles) { position: relative; }
+.bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bubbles i { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: var(--rose); opacity: .16; animation: drift 11s ease-in-out infinite alternate; }
+.bubbles i:nth-child(1) { left: 4%; top: 8%; }
+.bubbles i:nth-child(2) { left: 45%; top: 70%; width: 160px; height: 160px; animation-delay: -4s; }
+.bubbles i:nth-child(3) { left: 80%; top: 10%; width: 50px; height: 50px; animation-delay: -7s; }
+.bubbles i:nth-child(4) { left: 92%; top: 62%; animation-delay: -2s; background: var(--taupe); }
+.bubbles i:nth-child(5) { left: 24%; top: 82%; width: 40px; height: 40px; animation-delay: -9s; }
+.bedroom-door { animation: float 6s ease-in-out infinite; }
+@keyframes drift { to { transform: translate(50px, -40px) scale(1.2); } }
+@keyframes float { 50% { translate: 0 -14px; } }
+
+/* resume button */
+.skills-heading { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
+.summary-card .skills-heading h3 { margin: 0; }
+.resume-button { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--ink); transition: .25s; }
+.resume-button:hover { background: var(--rose); transform: rotate(-8deg) scale(1.1); }
+.resume-button svg { width: 28px; fill: none; stroke: var(--ivory); stroke-width: 1.7; stroke-linejoin: round; }
+.resume-button:hover svg { stroke: var(--ink); }
+.resume-button span { position: absolute; left: calc(100% + 10px); padding: .2rem .8rem; border-radius: 8px; background: var(--ink); color: var(--ivory); font-size: 1rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.resume-button:is(:hover, :focus-visible) span { opacity: 1; }
+
+/* slot machine reels */
+.reel { position: relative; aspect-ratio: 1; overflow: hidden; background: #fff; border-radius: 150px 150px 8px 8px; }
+.reel-strip { position: absolute; inset: 0; transform: translateY(-500%); }
+.reel-strip img { position: absolute; left: 0; width: 100%; height: 100%; border-radius: 0; }
+.reel-strip img:nth-child(2) { top: 100%; }
+.reel-strip img:nth-child(3) { top: 200%; }
+.reel-strip img:nth-child(4) { top: 300%; }
+.reel-strip img:nth-child(5) { top: 400%; }
+.reel-strip img:nth-child(6) { top: 500%; }
+.summary-skills[data-in] .reel-strip { transform: none; transition: transform 1.6s cubic-bezier(.2, .8, .25, 1.08) calc(var(--i) * .18s); }
+.reel-strip { transform: translateY(-500%); }
+
+/* experience swings in, education slides from the right */
+.experience-card, .education-card { opacity: 0; transition: opacity .8s, translate .8s, rotate .8s, border-color .25s; }
+.experience-card { translate: -90px 30px; rotate: -6deg; }
+.education-card { translate: 90px 0; transition-delay: .25s; }
+[data-in] :is(.experience-card, .education-card) { opacity: 1; translate: none; rotate: none; }
+
+/* projects pop up, contact rises */
+.project-card { opacity: 0; scale: .8; transition: opacity .7s, scale .7s cubic-bezier(.3, 1.5, .5, 1), transform .15s; }
+.project-card:nth-child(even) { transition-delay: .2s, .2s, 0s; }
+.summary-projects[data-in] .project-card { opacity: 1; scale: 1; }
+.project-card img { object-fit: contain; height: 300px; padding: 1.5rem; }
+.contact-info > div { opacity: 0; translate: 0 40px; transition: .6s; }
+.contact-info > div:nth-child(2) { transition-delay: .15s; }
+.contact-info > div:nth-child(3) { transition-delay: .3s; }
+.summary-contact[data-in] .contact-info > div { opacity: 1; translate: none; }
+.summary-card .copy-button { display: block; color: var(--ivory); border-color: var(--rose); }
+.summary-card .copy-button:hover { background: var(--rose); color: var(--ink); }
+
+/* grounded door: larger, standing on the floor of the header */
+.bedroom-door { align-self: end; position: relative; width: min(300px, 100%); height: 480px; margin-bottom: 28px;
+  border-width: 14px; border-radius: 170px 170px 0 0; animation: none; box-shadow: 0 0 80px #E1A9B155; }
+.bedroom-door span { border-radius: 150px 150px 0 0; box-shadow: inset 0 0 0 4px #44444622; }
+.bedroom-door span::before { content: ""; position: absolute; inset: 70px 34px 34px; border: 4px solid #44444633; border-radius: 110px 110px 6px 6px; }
+.bedroom-door::after { content: ""; position: absolute; top: 100%; left: -44px; right: -44px; height: 22px; background: var(--stone); border-top: 6px solid var(--taupe); border-radius: 6px 6px 0 0; }
+
+/* outlined project cards */
+.summary-projects h3 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 2.5rem; }
+.project-cards { gap: 3rem; }
+.project-card { display: flex; flex-direction: column; border: 3px solid var(--ink); border-radius: 26px; box-shadow: 12px 12px 0 var(--ink); }
+.project-card:hover { box-shadow: 16px 18px 0 var(--rose); }
+.project-card img { background: #E1A9B140; border-bottom: 3px solid var(--ink); }
+.project-body { flex: 1; display: flex; flex-direction: column; font-size: 1.05rem; padding: 1.75rem; }
+.summary-card .project-body h4 { font-size: 1.8rem; padding-bottom: .6rem; border-bottom: 2px dashed var(--stone); }
+.project-languages li { border: 1.5px solid var(--ink); }
+.project-buttons { margin-top: auto; padding-top: 1.25rem; }
+.summary-card .project-buttons a { padding: .5rem 1.1rem; border: 2px solid var(--ink); border-radius: 99px; text-decoration: none; transition: .2s; }
+.summary-card .project-buttons a:hover { background: var(--ink); color: var(--ivory); }
+
+/* contact cards */
+.summary-contact { text-align: center; padding-block: 6rem; }
+.summary-contact h3 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 4rem; }
+.contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 4rem 2rem; }
+.contact-info > div { position: relative; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  padding: 3.5rem 1.25rem 1.75rem; background: var(--ivory); color: var(--ink); border-radius: 24px;
+  outline: 2px solid var(--rose); outline-offset: 8px; }
+.contact-info > div:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 20px 40px #0005; }
+.contact-info > div::before, .contact-info > div::after { content: ""; position: absolute; left: 50%; translate: -50% -50%; top: 0; }
+.contact-info > div::before { width: 72px; height: 72px; border-radius: 50%; background: var(--rose); border: 5px solid var(--ink); }
+.contact-info > div::after { width: 32px; height: 32px; background: var(--ink); mask: var(--icon) center / contain no-repeat; }
+.contact-email { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3zM3 6l9 7 9-7'/%3E%3C/svg%3E"); }
+.contact-phone { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4c-9 3-19-7-16-16z'/%3E%3C/svg%3E"); }
+.contact-linkedin { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 9h3v11H4zM5.5 4v1M11 20V9v3c2-4 9-4 9 1v7'/%3E%3C/svg%3E"); }
+.summary-card .contact-info h4 { color: var(--ink); font-size: 1.5rem; margin: 0; }
+.summary-card .contact-info .copy-button { color: var(--ink); border-color: var(--ink); margin-top: auto; }
+
+/* keep the door and doorstep in front of the section below */
+.summary-card .hero { z-index: 2; }
+
+/* swing into the room, with the bottom edge staying level on the floor */
+.bedroom-door { perspective-origin: 50% 100%; }
+.bedroom-door:hover span { transform: rotateY(38deg); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+  .bedroom-door { width: 220px; height: 340px; }
+  .intro { padding-bottom: 0; font-size: 1.1rem; }
+  .summary-card .intro h2 { font-size: 3.2rem; margin-right: 1rem; }
+  .summary-education-skills-experience { grid-template-columns: 1fr; padding-block: 4rem; }
+  .skill-cards { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 }
-
-/* door to the personilized part of the site */
-.bedroom-door{
-
+@media (prefers-reduced-motion: reduce) {
+  html:has(.summary-card) { scroll-behavior: auto; }
+  .summary-card * { animation: none !important; transition: none !important; }
+  .summary-card :is(.experience-card, .education-card, .project-card, .contact-info > div) { opacity: 1; translate: none; rotate: none; scale: 1; }
+  .summary-card .reel-strip { transform: none; }
 }
-
-/* ----------------------------------------------------- */
-
-/* the section block itself */
-.summary-education-skills-experience{
-
-}
-
-/* the block for the education cards to sit on in the section */
-.summary-education{
-
-}
-
-/* the card itself that contains the info */
-.education-card{
-
-}
-
-/* the dropdown box for more info */
-.education-explanation{
-
-}
-
-/* ------------------------------------------------------------- */
-
-/* the section itself */
-.summary-skills{
-
-}
-
-
-/* the box that holds the cards  */
-.skill-cards{
-
-}
-
-/* the card itself */
-.skill-card{
-
-}
-
-/* the text for the skill and whag they are */
-.skill-card-languages{
-
-}
-
-/* ----------------------------------------------------------- */
-
-/* the section itself */
-.summary-experience{
-
-}
-
-/* the card that hold the information */
-.experience-card{
-
-}
-
-/* the dropdown bo for the skills gained */
-.experience-skillsgained{
-
-}
-
-/* -------------------------------------------------- */
-
-
-/* the section for the projects */
-.summary-projects{
-
-}
-
-/* the container for the cards */
-.project-cards{
-
-}
-
-/* the card itself with the info */
-.project-card{
-
-}
-
-/* the languges used ror the project section */
-.project-languages{
-
-}
-
-/* the links for the code and documention ect section */
-.project-buttons{
-
-}
-
-/* ------------------------------------------------------------- */
-
-
-
-/* the section of contact info itself */
-.summary-contact{
-
-}
-
-/* the contentsd of conact info */
-.contact-info{
-
-}
-
-/* email */
-contact-email{
-
-}
-
-/* phone */
-.contact-phone{
-
-}
-
-/* linkedin */
-.contact-linkedin{
-
-}
-
-
