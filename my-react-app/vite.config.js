@@ -1,8 +1,13 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/Brian-Scott-s-mee-Portfolio/' : '/',
-}))
+  base:
+    command === "build" && process.env.DEPLOY_TARGET === "github"
+      ? "/Brian-Scott-s-mee-Portfolio/"
+      : "/",
+}));
+

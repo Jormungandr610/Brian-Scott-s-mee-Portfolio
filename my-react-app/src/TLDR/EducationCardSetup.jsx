@@ -13,6 +13,7 @@ export default function EducationCardSetup({title, explanation}) {
             <h4>{title}</h4>
 
             <button
+            aria-expanded={explainBaseCamp}
             onClick={() => setexplainBaseCamp(!explainBaseCamp)}>
 
                 Explanation

@@ -1,218 +1,92 @@
-
 import './SummaryStyle.css'
+import useEffects from './useEffects'
+import CopyButton from './CopyButton'
 
 import ProjectCard from './ProjectCardSetup'
 import EducationCard from './EducationCardSetup'
 import SkillCard from './SkillCardSetup'
 import ExperienceCard from './ExperienceCardSetup'
-
-import cup from '../RoomContent/Diary/PageImgs/Cup3.jpg'
-
-
-
-
-
+import { name, about, education, skills, experience, projects, contact, resume } from './portfolioData'
 
 export default function Summary() {
-
-
+    const page = useEffects()
 
     return (
-        <div 
-        className="summary-card">
+        <div className="summary-card" ref={page}>
+            <div className="scroll-progress" aria-hidden="true" />
 
-            <div
-            className='intro'>
-
-                <h2>Brian Scott</h2>
-
-                <p
-                style={{
-                whiteSpace: 'pre-wrap',
-                wordBreak: 'break-word'
-                }}>
-                    I am a highly motivated and skilled software developer with a strong creative mindset that pushes me to find unique solutions to complex problems. 
-                    I yearn for more knowledge to further imporve my skills and abilities, and I am always seeking for new challenges that shall allow for my own growth.
-                    While I am a software developer, I too have quite the high intrest in the arts, such as drawing, and pottery, and I always strive to find ways to incorporate my artistic side into my work.
-                    I am a highly adaptable individual, and I am always willing to learn new skills and technologies to stay ahead of the curve in the ever-evolving field of software development.
-                </p>
-
-            </div>
-
-            <div
-            className='bedroom-door'>
-
-                <img
-                src=''
-                alt=''
-                // onMouseEnter={}
-                // onMouseLeave={}
-                // onClick={}      add the room when clicked later
-                />
-
-            </div>
-            
-            <div
-            className="summary-education-skills-experience">
-
-                <div
-                className="summary-education">
-
-                    <h3>Education</h3>
-
-                    <EducationCard 
-                    title="BaseCamp Coding Bootcamp"
-                    explanation="BaseCamp is a coding bootcamp that teaches students how to become full-stack web developers. The program is desiged to cover a wide range of topics, including HTML, CSS, JavaScript, React, Node.js, and more. 
-                    Students will also learn how to work with databases, APIs, and version control systems like Git.
-                    Basecamp not only teaches techinical skills, but teaches professionalsm skills that would be expected in a place of work.
-                    Where to enter students must first be accepted via multiple interviews for selection."
-                    />
-
-                    <EducationCard
-                    title='Calhoun City High School'
-                    explanation='Calhoun City High School is the public high school I attended and graduated from.'
-                    />
-
+            <header className="hero">
+                <div className="bubbles" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+                <div className="intro">
+                    <h2>{name.split(' ').map((w) => <span key={w}>{w} </span>)}</h2>
+                    <p>{about}</p>
+                    <nav>
+                        <a href="#projects">See my projects</a>
+                        <a href="#contact">Contact me</a>
+                    </nav>
                 </div>
+                {/* Door to the room: add the click action here later */}
+                <div className="bedroom-door" aria-hidden="true"><span /></div>
+            </header>
 
-                <div
-                className="summary-skills">
-
-                    <h3>Skills</h3>
-
-                    <div
-                    className="skill-cards">
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-                        <SkillCard 
-                        image={cup}
-                        language="React"
-                        />
-
-                    </div>
-                    
-                </div>
-
-                <div
-                className="summary-experience">
-
-                    <h3>Experience</h3>
-
-                    <ExperienceCard
-                    title="Software Developer"
-                    timeframe="2022 - Present"
-                    position="Full Stack Developer"
-                    skills={["React", "Node.js", "Express", "MongoDB", "JavaScript", "CSS"]}
-                    />
-
-                    <ExperienceCard
-                    title="Software Developer"
-                    timeframe="2022 - Present"
-                    position="Full Stack Developer"
-                    skills={["React", "Node.js", "Express", "MongoDB", "JavaScript", "CSS"]}
-                    />
-
-                </div>
-
-            </div>
-
-            <div
-            className="summary-projects">
-
-                <h3>Projects</h3>
-
-                <div
-                className="project-cards">
-
-                    <ProjectCard
-                    image={cup}
-                    title="Project 1"
-                    description="This is a brief description of Project 1. It showcases my skills in React and Node.js."
-                    languages={['React', 'Node.js', 'Express', 'MongoDB', 'JavaScript', 'CSS']}
-                    codeLink=""
-                    documentationLink=""
-                    launchLink=""
-                    />
-
-                </div>
-
-            </div>
-
-            <div
-            className="summary-contact">
-
-                <h3>Contact</h3>
-
-                <div
-                className="contact-info">
-
-                    <div
-                    className="contact-email">
-
-                        <h4>Email</h4>
-                        <a href="mailto:john.doe@example.com">john.doe@example.com</a>
-
-                    </div>
-
-                    <div
-                    className="contact-phone">
-                        <h4>Phone</h4>
-                        <p>(123) 456-7890</p>
-                    </div>
-
-                    <div
-                    className="contact-linkedin">
-                        <h4>LinkedIn</h4>
-                        <a href="https://linkedin.com/in/johndoe" target="_blank" rel="noopener noreferrer">
-                            linkedin.com/in/johndoe
+            <div className="summary-education-skills-experience">
+                <section className="summary-skills" data-reveal>
+                    <div className="skills-heading">
+                        <h3>Skills</h3>
+                        <a className="resume-button" href={`${import.meta.env.BASE_URL}${resume}`}
+                           target="_blank" rel="noopener noreferrer" aria-label="Resume">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7" /></svg>
+                            <span>Resume</span>
                         </a>
                     </div>
+                    <div className="skill-cards">
+                        {skills.map((s, i) => (
+                            <SkillCard key={s.language} {...s} index={i}
+                                reel={[1, 2, 3, 4, 5].map((n) => skills[(i + n) % skills.length].image)} />
+                        ))}
+                    </div>
+                </section>
 
-                    
-                </div>
+                <section className="summary-experience" data-reveal>
+                    <h3>Experience</h3>
+                    {experience.map((e, i) => <ExperienceCard key={i} {...e} />)}
+                </section>
+
+                <section className="summary-education" data-reveal>
+                    <h3>Education</h3>
+                    {education.map((e) => <EducationCard key={e.title} {...e} />)}
+                </section>
             </div>
 
+            <section className="summary-projects" id="projects" data-reveal>
+                <h3>Projects</h3>
+                <div className="project-cards">
+                    {projects.map((p) => <ProjectCard key={p.title} {...p} />)}
+                </div>
+            </section>
+
+            <footer className="summary-contact" id="contact" data-reveal>
+                <h3>Contact</h3>
+                <div className="contact-info">
+                    <div className="contact-email">
+                        <h4>Email</h4>
+                        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                        <CopyButton label="email" value={contact.email} />
+                    </div>
+                    <div className="contact-phone">
+                        <h4>Phone</h4>
+                        <p>{contact.phone}</p>
+                        <CopyButton label="phone" value={contact.phone} />
+                    </div>
+                    <div className="contact-linkedin">
+                        <h4>LinkedIn</h4>
+                        <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                            {contact.linkedin.replace('https://', '')}
+                        </a>
+                        <CopyButton label="LinkedIn" value={contact.linkedin} />
+                    </div>
+                </div>
+            </footer>
         </div>
     )
 }

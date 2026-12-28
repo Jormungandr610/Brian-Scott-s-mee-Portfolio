@@ -1,93 +1,25 @@
-
-
-
-
-
-
-export default function ProjectCard({ image, title, description, languages, codeLink, documentationLink, launchLink }) {
-
+export default function ProjectCard({ image, title, description, languages = [], codeLink, documentationLink, launchLink }) {
+    const links = [
+        ['View code', codeLink],
+        ['View documentation', documentationLink],
+        ['Launch project', launchLink],
+    ].filter(([, href]) => href)
 
     return (
-
-        <div className="project-card">
-
-            <img
-            src={image}
-            alt="Project Image" 
-            />
-
-            <h3>{title}</h3>
-
-            <div
-            className="project-languages">
-
-                <p>
-                    {languages[0]}
-                </p>
-
-                <p>
-                    {languages[1]}
-                </p>
-
-                <p>
-                    {languages[2]}
-                </p>
-
-                <p>
-                    {languages[3]}
-                </p>
-
-                <p>
-                    {languages[4]}
-                </p>
-
-                <p>
-                    {languages[5]}
-                </p>
-
+        <article className="project-card">
+            <img src={image} alt={title} />
+            <div className="project-body">
+                <h4>{title}</h4>
+                <ul className="project-languages">
+                    {languages.map((l) => <li key={l}>{l}</li>)}
+                </ul>
+                <p>{description}</p>
+                <div className="project-buttons">
+                    {links.map(([label, href]) => (
+                        <a key={label} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                    ))}
+                </div>
             </div>
-
-            <p
-            style={{
-            whiteSpace: 'pre-wrap',
-            wordBreak: 'break-word'
-            }}>
-                {description}
-            </p>
-
-            <div
-            className="project-buttons">
-
-                <button>
-                    <a 
-                    href={codeLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer">
-                        View Code
-                    </a>
-                </button>
-
-                <button>
-                    <a 
-                    href={documentationLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer">
-                        View Documentation
-                    </a>
-                </button>
-
-                <button>
-                    <a 
-                    href={launchLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer">
-                        Launch Project
-                    </a>
-                </button>
-
-            </div>
-
-
-        </div>
+        </article>
     )
 }

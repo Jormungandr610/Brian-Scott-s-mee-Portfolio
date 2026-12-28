@@ -20,6 +20,7 @@ export default function ExperienceCardSetup({title, timeframe, position, skills 
             </p>
 
             <button
+            aria-expanded={obtainedSkills}
             onClick={() => setobtainedSkills(!obtainedSkills)}>
 
                 Obtained Skills
